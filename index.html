@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Movie List</h1>
+    <div class="container">
+        <Ul id="list">
+        </Ul>
+        <div class="listofmovies">
+            <input type="text" id="movieName">
+            <button id="addbtn">Add Movie</button>
+            <button id="delbtn">Delete</button>
+        </div>
+    </div>
+    <script>
+        const movies = [];
+        let list = document.getElementById('list');
+        const addMovieBtn = document.getElementById('addbtn');
+        let name = document.getElementById('movieName');
+        const delbtn = document.getElementById('delbtn')
+        const mySet = new Set();
+
+        function Add(){
+            if(!mySet.has(name.value)){
+                mySet.add(name.value)
+                const liElement = document.createElement('li');
+                liElement.textContent=name.value
+                list.appendChild(liElement)
+            }
+        }
+
+        addMovieBtn.addEventListener('click', () => {
+            const movieName = name.value.trim();
+
+            if (movieName !== '') {
+                movies.push(movieName); // Add movie to the array
+                Add(); // Update the displayed list
+                name.value = ''; // Clear the input field
+            } else {
+                alert('Please enter a movie name.');
+            }
+        });
+
+        //Remove List
+        const delSet= new Set();
+
+        list.addEventListener('click', function(event) {
+            if (event.target.tagName === 'LI') {
+                // The clicked element is an <li>
+                const clickedLi = event.target;
+                const delval = clickedLi.textContent
+                
+                if(!delSet.has(delval)){
+                    delSet.add(delval)
+                    console.log('Add in delet set :', delval); // Example: log the text content
+                }
+                else{
+                    delSet.delete(delval)
+                    console.log('Remove in delet set :', delval); // Example: log the text content
+                }
+
+                clickedLi.classList.toggle('selected'); 
+            }
+        });
+
+        delbtn.addEventListener('click', function(event){
+
+
+            const listItems = list.querySelectorAll('li');
+            Array.from(listItems).forEach(listItem => {
+                if (delSet.has(listItem.textContent)) {
+                    list.removeChild(listItem);
+                    console.log(listItem.textContent)
+                    mySet.delete(listItem.textContent)
+                }
+            })
+        });
+    </script>
+</body>
+</html>
